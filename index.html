@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b168b">
+  <title>Happy Birthday Bushra ❤️</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #240046, #7026a8, #bd72d8);
+    }
+    button {
+      border: 0;
+      border-radius: 30px;
+      padding: 13px 25px;
+      margin: 10px 5px;
+      color: #fff;
+      background: #ff4d8d;
+      font: 17px Georgia, serif;
+      cursor: pointer;
+      box-shadow: 0 4px 15px #0005;
+      transition: transform .2s, background .2s;
+    }
+    button:hover { background: #ed2472; transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .music-control {
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      right: 12px;
+      margin: 0;
+      padding: 10px 15px;
+      font-size: 14px;
+      background: #42105f;
+      border: 1px solid #ffffff80;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 65px 16px 30px;
+    }
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      padding: 18px 12px;
+      animation: fadeIn .65s ease both;
+    }
+    .page.active { display: block; }
+    h1 {
+      margin: 12px 0 18px;
+      color: #ffe5f1;
+      font-size: clamp(30px, 6vw, 52px);
+      line-height: 1.15;
+    }
+    h2 { color: #ffe0fa; font-size: clamp(22px, 4vw, 32px); }
+    p { font-size: clamp(17px, 2.5vw, 20px); line-height: 1.7; }
+    .heart { font-size: 42px; animation: pulse 1.2s infinite; }
+    .envelope { font-size: 115px; animation: float 1.5s ease-in-out infinite alternate; }
+    .card {
+      max-width: 760px;
+      margin: 18px auto;
+      padding: 22px;
+      border: 1px solid #ffffff65;
+      border-radius: 22px;
+      background: #ffffff18;
+      box-shadow: 0 10px 35px #21002c40;
+      backdrop-filter: blur(7px);
+    }
+    .main-photo {
+      display: block;
+      width: min(280px, 78vw);
+      height: 340px;
+      object-fit: cover;
+      margin: 18px auto;
+      border: 5px solid white;
+      border-radius: 22px;
+      box-shadow: 0 0 28px #ffb3d9;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 18px;
+      margin: 24px auto;
+    }
+    .gallery figure { margin: 0; }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border: 5px solid #fff;
+      border-radius: 18px;
+      box-shadow: 0 0 22px #ffb3d9a8;
+      background: #ffffff20;
+    }
+    /* Wider Photo 8 */
+.gallery .wide-memory {
+    grid-column: span 2;
+}
+
+.gallery .wide-memory img {
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+}
+    .gallery figcaption { margin-top: 8px; font-size: 16px; }
+    .cake { font-size: 105px; animation: float 1s ease-in-out infinite alternate; }
+    .candles { font-size: 35px; min-height: 48px; }
+    .letter {
+      display: none;
+      max-width: 700px;
+      margin: 22px auto;
+      padding: 25px;
+      border-radius: 18px;
+      color: #54205f;
+      background: #fff0f5;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.9;
+      box-shadow: 0 0 25px #0003;
+    }
+    .letter h2 { color: #8c236b; text-align: center; }
+    .small-note { font-size: 14px; opacity: .85; }
+    .confetti {
+      position: fixed;
+      z-index: 2;
+      top: -35px;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse { 50% { transform: scale(1.22); } }
+    @keyframes float { to { transform: translateY(-13px); } }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+    @media (max-width: 520px) {
+      .container { padding-left: 10px; padding-right: 10px; }
+      .card { padding: 16px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .gallery img { height: 215px; }
+      .main-photo { height: 300px; }
+      .letter { padding: 18px; font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- All your files are currently in the same folder as index.html.
+       Therefore, use filenames directly (no images/ or music/ prefix). -->
+  <audio id="birthdayMusic" loop preload="auto">
+    <source src="Bushra-birthday.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+
+  <button id="musicButton" class="music-control" type="button" onclick="toggleMusic()">
+    🔇 Music OFF
+  </button>
+
+  <main class="container">
+    <!-- PAGE 1 -->
+    <section class="page active">
+      <div class="heart">💖 ✨ 💖</div>
+      <h1>Hey Bushipie! ❤️</h1>
+      <div class="envelope">💌</div>
+      <h2>A little surprise is waiting for you...</h2>
+      <p>Someone has prepared something special for you!</p>
+      <button type="button" onclick="startSurprise()">Open Your Letter 💌</button>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page">
+      <div class="heart">🌸 💖 🌸</div>
+      <h1>Happy Birthday Bushra! 🎂</h1>
+      <div class="card">
+        <img class="main-photo" src="Bushra.jpeg" alt="Bushra"
+             onerror="this.alt='Photo not found: Bushra.jpeg'; this.style.display='none';">
+        <h2>Today is all about YOU! 🥰</h2>
+        <p>May your day be filled with smiles, love and beautiful memories.</p>
+      </div>
+      <button type="button" onclick="nextPage()">Explore Your Memories 📸</button>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page">
+      <h1>A Few Beautiful Memories 💕</h1>
+      <p>Some moments deserve to be treasured forever.</p>
+      <div class="gallery">
+        <figure>
+          <img src="photo2.jpeg" alt="Nautanki"
+               onerror="this.alt='Photo not found: photo2.jpeg';">
+          <figcaption>Nautanki ❤️</figcaption>
+        </figure>
+        <figure>
+          <img src="photo3.jpeg" alt="Bushipie"
+               onerror="this.alt='Photo not found: photo3.jpeg';">
+          <figcaption>Bushipie🌸</figcaption>
+        </figure>
+        <figure>
+          <img src="photo4.jpeg" alt="Masoom"
+               onerror="this.alt='Photo not found: photo4.jpeg';">
+          <figcaption>Masoom 💖</figcaption>
+        </figure>
+        <figure>
+          <img src="photo5.jpeg" alt="Memory 5"
+               onerror="this.alt='Photo not found: photo5.jpeg';">
+          <figcaption>Disciplined ✨</figcaption>
+        </figure>
+        <figure>
+          <img src="photo6.jpeg" alt="Memory 6"
+               onerror="this.alt='Photo not found: photo6.jpeg';">
+          <figcaption>Obedient 🌷</figcaption>
+        </figure>
+        <figure>
+          <img src="photo7.jpeg" alt="Memory 7"
+               onerror="this.alt='Photo not found: photo7.jpeg';">
+          <figcaption>Fashionista 🥰</figcaption> 
+        </figure>
+        <figure class="wide-memory">
+    <img src="photo8.png" alt="Memory 8"
+         onerror="this.alt='Photo not found: photo8.png';">
+    <figcaption>Just a creativity 🥰</figcaption>
+</figure>
+      </div>
+      <button type="button" onclick="nextPage()">A Little Message For You ❤️</button>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page">
+      <div class="heart">💗</div>
+      <h1>A Special Person</h1>
+      <div class="card">
+        <p>Some people enter our lives unexpectedly and make everything a little more beautiful.</p>
+        <p>You are one of those people, Bushra. May your smile always stay as beautiful as it is today.</p>
+        <p>No matter how much you ignore me, you'll always be my best buddy. 😄</p>
+        <p>August 2017 to forever! ♾️</p>
+      </div>
+      <button type="button" onclick="nextPage()">Make A Wish 🌟</button>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="page">
+      <h1>Make A Wish! 🌟</h1>
+      <div class="cake">🎂</div>
+      <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+      <h2>Happy Birthday Bushra!</h2>
+      <p>Close your eyes, make a wish and blow your candles!</p>
+      <button type="button" onclick="blowCandles()">Blow The Candles! 💨</button>
+      <p id="wishMessage" aria-live="polite"></p>
+      <button type="button" onclick="nextPage()">My Final Surprise 💝</button>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="page">
+      <div class="heart">💖 💖 💖</div>
+      <h1>One Last Thing...</h1>
+      <button id="letterButton" type="button" onclick="openLetter()">
+        Open Your Secret Letter 💌
+      </button>
+
+      <div class="letter" id="letter">
+        <h2>Dear Brush, ❤️</h2>
+        <p>Some friendships are not planned. They just happen, and eventually become an important part of our lives.</p>
+        <p>From August 2017 until today, we've collected memories, laughter, silly moments and countless stories.</p>
+        <p>I wish you happiness in every chapter of your life. May Allah bless you with good health, success, peace and endless reasons to smile.</p>
+        <p>Keep shining, keep smiling and never change that beautiful personality.</p>
+        <h2>Happy Birthday, Bushipie! ❤️</h2>
+        <p style="text-align:right;">Your best buddy,<br>Danish 💕</p>
+      </div>
+
+      <h2>Lots of love! ❤️</h2>
+      <button type="button" onclick="restart()">Watch Again 🔄</button>
+    </section>
+  </main>
+
+  <script>
+    const pages = Array.from(document.querySelectorAll(".page"));
+    const music = document.getElementById("birthdayMusic");
+    const musicButton = document.getElementById("musicButton");
+    let currentPage = 0;
+
+    function showPage(index) {
+      pages.forEach((page, i) => page.classList.toggle("active", i === index));
+      currentPage = index;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Called directly by the first-page button.
+    // The browser allows the music attempt because it follows a user click.
+    function startSurprise() {
+      const playAttempt = music.play();
+      showPage(1);
+
+      if (playAttempt && typeof playAttempt.then === "function") {
+        playAttempt.then(updateMusicButton).catch((error) => {
+          console.warn("Music did not start. Check the MP3 filename and try Music ON.", error);
+          updateMusicButton();
+        });
+      }
+    }
+
+    function nextPage() {
+      if (currentPage < pages.length - 1) showPage(currentPage + 1);
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play().then(updateMusicButton).catch((error) => {
+          console.warn("Could not play music. Check that Bushra-birthday.mp3 is in the same folder as index.html.", error);
+          updateMusicButton();
+          alert("Music could not play. Check the MP3 filename and make sure it is in the same folder as index.html.");
+        });
+      } else {
+        music.pause();
+        updateMusicButton();
+      }
+    }
+
+    function updateMusicButton() {
+      musicButton.textContent = music.paused ? "🔇 Music OFF" : "🎵 Music ON";
+    }
+
+    music.addEventListener("play", updateMusicButton);
+    music.addEventListener("pause", updateMusicButton);
+    music.addEventListener("ended", updateMusicButton);
+
+    function blowCandles() {
+      document.getElementById("candles").textContent = "💨 ✨ 💨";
+      document.getElementById("wishMessage").textContent =
+        "Your wish is on its way! May all your dreams come true! ❤️";
+      confettiBurst();
+    }
+
+    function openLetter() {
+      document.getElementById("letter").style.display = "block";
+      document.getElementById("letterButton").style.display = "none";
+    }
+
+    function restart() {
+      document.getElementById("letter").style.display = "none";
+      document.getElementById("letterButton").style.display = "inline-block";
+      document.getElementById("candles").textContent = "🕯️ 🕯️ 🕯️";
+      document.getElementById("wishMessage").textContent = "";
+      showPage(0);
+      // Music is intentionally left playing (if it was already on).
+    }
+
+    const confettiEmojis = ["❤️", "💖", "✨", "🎉", "🌸", "💕"];
+
+    function createConfetti() {
+      const item = document.createElement("span");
+      item.className = "confetti";
+      item.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.fontSize = (15 + Math.random() * 20) + "px";
+      item.style.animationDuration = (3 + Math.random() * 4) + "s";
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 7500);
+    }
+
+    function confettiBurst() {
+      for (let i = 0; i < 35; i++) setTimeout(createConfetti, i * 35);
+    }
+
+    // Gentle background confetti.
+    setInterval(createConfetti, 650);
+    updateMusicButton();
+  </script>
+</body>
+</html>
